@@ -1,0 +1,7 @@
+origen,destino,costo_distancia,capacidad_max,activa
+B01,C01,12.5,450,true
+B01,C02,20,300,true
+C01,C02,6,200,true
+C02,P01,4,100,true
+C01,P02,9,120,true
+P02,B01,15,80,true
