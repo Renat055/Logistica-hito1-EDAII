@@ -41,10 +41,22 @@ public class Grafo {
         return todas;
     }
 
-    /** Estructura de contraste, O(V^2). Un 0 significa que no hay arista. */
+    /**
+     * Estructura de contraste, O(V^2).
+     * La diagonal vale 0 y una conexión inexistente vale +infinito.
+     * Así una arista real de costo 0 no se confunde con una ausencia de conexión.
+     */
     public double[][] matriz() {
         double[][] m = new double[tamano()][tamano()];
-        for (Arista a : aristas()) m[a.origen()][a.destino()] = a.costo();
+        for (int i = 0; i < tamano(); i++) {
+            Arrays.fill(m[i], Double.POSITIVE_INFINITY);
+            m[i][i] = 0.0;
+        }
+        for (Arista a : aristas()) {
+            int i = a.origen(), j = a.destino();
+            // Si existen aristas paralelas, se conserva el menor costo.
+            m[i][j] = Math.min(m[i][j], a.costo());
+        }
         return m;
     }
 }
