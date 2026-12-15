@@ -10,6 +10,27 @@ public final class Mst {
         return !g.nodo(i).tipo().equalsIgnoreCase("punto_entrega");
     }
 
+    /** Cantidad de vértices que pertenecen a la red troncal, incluidos los aislados. */
+    public static int cantidadVerticesTroncales(Grafo g) {
+        int cantidad = 0;
+        for (int i = 0; i < g.tamano(); i++) if (troncal(g, i)) cantidad++;
+        return cantidad;
+    }
+
+    /** Cantidad de componentes de la red troncal, incluidos los vértices aislados. */
+    public static int cantidadComponentesTroncales(Grafo g) {
+        int n = g.tamano();
+        int[] padre = new int[n];
+        for (int i = 0; i < n; i++) padre[i] = i;
+        for (Arista a : candidatas(g)) {
+            int x = raiz(padre, a.origen()), y = raiz(padre, a.destino());
+            if (x != y) padre[x] = y;
+        }
+        Set<Integer> componentes = new HashSet<>();
+        for (int i = 0; i < n; i++) if (troncal(g, i)) componentes.add(raiz(padre, i));
+        return componentes.size();
+    }
+
     public static List<Arista> candidatas(Grafo g) {
         return g.aristas().stream()
                 .filter(a -> troncal(g, a.origen()) && troncal(g, a.destino())).toList();
